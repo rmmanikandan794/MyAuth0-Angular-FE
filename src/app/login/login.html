@@ -1,0 +1,18 @@
+<div class="login-container">
+  <div *ngIf="auth.isAuthenticated$ | async; else unauthenticated">
+    <h2>Welcome! You are authenticated.</h2>
+    <p>You can now access secure features.</p>
+    <!-- <button (click)="logout()">Logout</button> -->
+  </div>
+  
+  <ng-template #unauthenticated>
+    <div *ngIf="!(auth.isLoading$ | async)">
+      <h2>Please Login</h2>
+      <p>You need to authenticate to access the application.</p>
+      <!-- <button (click)="login()">Login with Auth0</button> -->
+    </div>
+    <div *ngIf="auth.isLoading$ | async">
+      <p>Loading...</p>
+    </div>
+  </ng-template>
+</div>
